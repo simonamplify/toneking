@@ -9,19 +9,23 @@ function custom_theme_scripts() {
         filemtime( get_stylesheet_directory() . '/css/stylesheet.css' )
     );
     wp_enqueue_script(
-        'list',
-        get_stylesheet_directory_uri() . '/js/list.js',
+        'list-js',
+        get_stylesheet_directory_uri() . '/js/lib/list.min.js',
         null,
         null,
         true
     );
     wp_enqueue_script(
-        'main',
+        'main-js',
         get_stylesheet_directory_uri() . '/js/main.min.js',
-        array('list'),
+        array('list-js'),
         filemtime( get_stylesheet_directory() . '/js/main.min.js' ),
         true
     );
+    add_filter('script_loader_tag', function($tag, $handle, $src) {
+        if ( 'main-js' !== $handle ) return $tag;
+        return '<script type="module" src="' . esc_url( $src ) . '"></script>';
+    }, 10, 3);
 }
 add_action( 'wp_enqueue_scripts', 'custom_theme_scripts', 11 ); // 11 to ensure it runs after the parent theme's scripts
 // Enqueue login styles
@@ -74,4 +78,20 @@ if ( file_exists( $syn_software_file ) ) {
 } else {
     error_log( 'Missing file: ' . $syn_software_file );
 }
+
+// Output a nav menu by ID: [nav_menu id="123"]
+function shortcode_nav_menu_by_id($atts)
+{
+	$atts = shortcode_atts(['id' => 0], $atts, 'nav_menu');
+	$menu_id = absint($atts['id']);
+	if (!$menu_id) {
+		return '';
+	}
+	return wp_nav_menu([
+		'menu' => $menu_id,
+		'echo' => false,
+		'fallback_cb' => false,
+	]);
+}
+add_shortcode('nav_menu', 'shortcode_nav_menu_by_id');
 ?>

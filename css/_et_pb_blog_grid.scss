@@ -1,0 +1,85 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.et_pb_blog_grid,
+.et_pb_posts {
+    .et_pb_ajax_pagination_container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        @media (max-width: 980px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @media (max-width: 767px) {
+            grid-template-columns: 1fr;
+        }
+    }
+    .et_pb_post {
+        border: 1px solid #d8d8d8;
+        padding: 20px;
+        background-color: #fff;
+        word-wrap: break-word;
+        display: flex;
+        flex-direction: column;
+        margin-inline: 0 !important;
+        margin: 0 !important;
+        .entry-featured-image-url {
+            margin: -20px -20px 20px -20px !important;
+            aspect-ratio: 8 / 5;
+            overflow: clip;
+            img {
+                transition: filter 1s ease;
+                aspect-ratio: 8 / 5;
+                object-fit: cover;
+            }
+        }
+        .et_overlay {
+            transition: all 0.8s;
+        }
+        .et_pb_inline_icon::before {
+            font-size: 26px;
+        }
+        .entry-title {
+            font-size: clamp(20px, 2vw, 24px) !important;
+            letter-spacing: 1.25px;
+        }
+        .post-meta {
+            a {
+                color: $teal;
+                transition: color 0.2s ease;
+                &:hover {
+                    color: $drkTeal;
+                }
+            }
+        }
+        .post-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .more-link {
+            color: $teal;
+            text-transform: capitalize;
+            padding-top: 0.4rem;
+            margin-top: auto;
+            display: inline-block;
+            font-weight: 500;
+            text-decoration-line: underline;
+            text-decoration-color: transparent;
+            text-underline-offset: 0.4em;
+            text-decoration-thickness: 1px;
+            transition:
+                color 0.2s linear,
+                text-decoration-color 0.1s linear !important;
+            &:hover {
+                color: $drkTeal;
+                text-decoration-color: currentColor;
+            }
+        }
+        &:hover {
+            .entry-featured-image-url img {
+                filter: blur(2px);
+            }
+        }
+    }
+}
